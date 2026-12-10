@@ -1452,10 +1452,23 @@ code {
   overflow-y: hidden;
 }
 
-/* Responsive */
-@media (max-width: 960px) {
+/* Responsive: Tablet (<= 1024px) & Mobile (<= 640px) */
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 1024px) {
   .menu-btn {
     display: inline-flex;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 60px 0 0 0;
+    z-index: 45;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(2px);
   }
 
   .sidebar {
@@ -1463,7 +1476,7 @@ code {
     left: -320px;
     top: 60px;
     z-index: 50;
-    transition: left 0.2s ease;
+    transition: left 0.22s ease;
     box-shadow: var(--shadow-lg);
   }
 
@@ -1472,7 +1485,11 @@ code {
   }
 
   .main-content {
-    padding: 18px 16px 48px;
+    padding: 20px 20px 52px;
+  }
+
+  .chapters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .formula-sections-grid {
@@ -1481,6 +1498,137 @@ code {
 
   .board-pill {
     display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  .topbar {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .brand-logo {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .brand-title {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .topbar-search-btn {
+    padding: 7px 10px;
+    font-size: 12.5px;
+    min-width: 0;
+  }
+
+  .main-content {
+    padding: 14px 12px 44px;
+  }
+
+  .hero-banner {
+    padding: 20px 16px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+  }
+
+  .hero-banner h1 {
+    font-size: 20px;
+  }
+
+  .hero-banner p {
+    font-size: 13.5px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .btn-hero-primary,
+  .btn-hero-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .stats-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .stat-card {
+    padding: 12px 14px;
+  }
+
+  .stat-value {
+    font-size: 19px;
+  }
+
+  .chapters-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .chapter-hero {
+    padding: 16px;
+  }
+
+  .chapter-hero h1 {
+    font-size: 20px;
+  }
+
+  .chapter-tabs {
+    gap: 6px;
+  }
+
+  .tab-btn {
+    flex: 1 1 calc(50% - 6px);
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+
+  .question-card {
+    padding: 14px;
+  }
+
+  .btn-toggle-solution {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .step-item {
+    gap: 8px;
+  }
+
+  .step-marker {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+  }
+
+  .step-content {
+    padding: 10px 12px;
+  }
+
+  .modal-backdrop {
+    padding: 12px 8px;
+  }
+
+  .search-modal {
+    max-height: calc(100vh - 24px);
+    border-radius: 12px;
+  }
+
+  .search-filters-bar {
+    padding: 8px 12px;
   }
 }
 

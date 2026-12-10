@@ -143,6 +143,13 @@ export const App: React.FC = () => {
       </header>
 
       <div className="workspace-layout">
+        {sidebarOpen && (
+          <div
+            className="sidebar-backdrop"
+            onClick={() => setSidebarOpen(false)}
+            aria-hidden="true"
+          />
+        )}
         <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
           <button
             type="button"
