@@ -1,0 +1,253 @@
+import { ChapterData } from '../../types/math';
+
+export const ch11: ChapterData = {
+  id: 'ch11',
+  number: 11,
+  part: 'Part II',
+  title: 'Three Dimensional Geometry',
+  subtitle: 'Direction cosines & ratios, equation of a line in space, angle between lines, and shortest distance between skew/parallel lines.',
+  pucWeightage: '8–11 Marks',
+  examBlueprint: ['1M DCs of axes', '2M Angle between lines', '3M/5M Shortest Distance between Skew Lines'],
+  lastMinutePoints: [
+    'Direction cosines of $x, y, z$ axes are $(1,0,0), (0,1,0), (0,0,1)$.',
+    'Line through point $\\vec{a}$ parallel to $\\vec{b}$: $\\vec{r} = \\vec{a} + \\lambda\\vec{b}$, Cartesian: $\\frac{x-x_1}{a} = \\frac{y-y_1}{b} = \\frac{z-z_1}{c}$.',
+    'Shortest distance between skew lines $\\vec{r} = \\vec{a_1} + \\lambda\\vec{b_1}$ and $\\vec{r} = \\vec{a_2} + \\mu\\vec{b_2}$: $d = \\left|\\frac{(\\vec{b_1} \\times \\vec{b_2}) \\cdot (\\vec{a_2} - \\vec{a_1})}{|\\vec{b_1} \\times \\vec{b_2}|}\\right|$. (Guaranteed 3M/5M!)',
+    'For parallel lines ($\\vec{b_1} = \\vec{b_2} = \\vec{b}$): $d = \\left|\\frac{\\vec{b} \\times (\\vec{a_2} - \\vec{a_1})}{|\\vec{b}|}\\right|$.',
+  ],
+  formulaSheet: [
+    {
+      heading: 'Direction Cosines & Equations of a Line',
+      items: [
+        {
+          title: 'Direction Ratios to Direction Cosines',
+          formula: 'l = \\pm\\frac{a}{\\sqrt{a^2+b^2+c^2}}, \\quad m = \\pm\\frac{b}{\\sqrt{a^2+b^2+c^2}}, \\quad n = \\pm\\frac{c}{\\sqrt{a^2+b^2+c^2}}',
+        },
+        {
+          title: 'Line Equations (Point-Direction & Two-Point Form)',
+          formula: '\\vec{r} = \\vec{a} + \\lambda\\vec{b} \\iff \\frac{x - x_1}{a} = \\frac{y - y_1}{b} = \\frac{z - z_1}{c}; \\qquad \\text{2-Point: } \\frac{x-x_1}{x_2-x_1} = \\frac{y-y_1}{y_2-y_1} = \\frac{z-z_1}{z_2-z_1}',
+          examTip: 'Always convert Cartesian lines to standard form $\\frac{x-x_1}{a}$ (coefficient of $x, y, z$ MUST be $+1$) before reading direction ratios!',
+        },
+        {
+          title: 'Coplanarity of Two Lines',
+          formula: '(\\vec{a_2}-\\vec{a_1})\\cdot(\\vec{b_1}\\times\\vec{b_2}) = 0 \\iff \\begin{vmatrix} x_2-x_1 & y_2-y_1 & z_2-z_1 \\\\ a_1 & b_1 & c_1 \\\\ a_2 & b_2 & c_2 \\end{vmatrix} = 0',
+        },
+      ],
+    },
+    {
+      heading: 'Angle & Shortest Distance Between Lines',
+      items: [
+        {
+          title: 'Angle Between Two Lines',
+          formula: '\\cos\\theta = \\left|\\frac{\\vec{b_1}\\cdot\\vec{b_2}}{|\\vec{b_1}||\\vec{b_2}|}\\right| = \\left|\\frac{a_1 a_2 + b_1 b_2 + c_1 c_2}{\\sqrt{a_1^2+b_1^2+c_1^2}\\sqrt{a_2^2+b_2^2+c_2^2}}\\right|',
+        },
+        {
+          title: 'Shortest Distance: Skew Lines vs Parallel Lines',
+          formula: 'd_{\\text{skew}} = \\left|\\frac{(\\vec{b_1}\\times\\vec{b_2})\\cdot(\\vec{a_2}-\\vec{a_1})}{|\\vec{b_1}\\times\\vec{b_2}|}\\right|, \\qquad d_{\\text{parallel}} = \\left|\\frac{\\vec{b}\\times(\\vec{a_2}-\\vec{a_1})}{|\\vec{b}|}\\right|',
+        },
+      ],
+    },
+    {
+      heading: 'Planes in 3D Space (Normal, Intercept & Distance)',
+      items: [
+        {
+          title: 'Plane Equations (Normal, Point-Normal & Intercept)',
+          formula: '\\vec{r}\\cdot\\hat{n} = d, \\quad (\\vec{r}-\\vec{a})\\cdot\\vec{n} = 0, \\quad \\frac{x}{a} + \\frac{y}{b} + \\frac{z}{c} = 1',
+        },
+        {
+          title: 'Distance from Point (x₁, y₁, z₁) to Plane & Angle',
+          formula: 'D = \\frac{|ax_1 + by_1 + cz_1 + d|}{\\sqrt{a^2+b^2+c^2}}, \\qquad \\sin\\phi = \\left|\\frac{\\vec{b}\\cdot\\vec{n}}{|\\vec{b}||\\vec{n}|}\\right| \\; (\\text{Line-Plane})',
+        },
+      ],
+    },
+  ],
+  flowchart: {
+    title: 'Chapter 11 Revision Flowchart — 3D Geometry',
+    subtitle: 'Check whether two lines are skew or parallel before picking the distance formula.',
+    columns: 3,
+    nodes: [
+      { id: 'n1', label: 'Two Lines Given', sublabel: 'Identify a₁, b₁ and a₂, b₂', type: 'start', row: 0, col: 1 },
+      { id: 'n2', label: 'Are b₁ and b₂ proportional?', sublabel: 'b₁ = k·b₂ ?', type: 'decision', row: 1, col: 1 },
+      { id: 'n3', label: 'Parallel Lines', sublabel: 'Use common direction b', type: 'method', row: 2, col: 0 },
+      { id: 'n4', label: 'Skew / Intersecting Lines', sublabel: 'Compute b₁ × b₂ first', type: 'method', row: 2, col: 2 },
+      { id: 'n5', label: 'd = |b × (a₂-a₁)| / |b|', sublabel: 'Take magnitude!', type: 'formula', row: 3, col: 0 },
+      { id: 'n6', label: 'd = |(b₁×b₂)·(a₂-a₁)| / |b₁×b₂|', sublabel: 'If d = 0, lines intersect!', type: 'formula', row: 3, col: 2 },
+    ],
+    edges: [
+      { from: 'n1', to: 'n2' },
+      { from: 'n2', to: 'n3', label: 'Yes' },
+      { from: 'n2', to: 'n4', label: 'No' },
+      { from: 'n3', to: 'n5' },
+      { from: 'n4', to: 'n6' },
+    ],
+    quickChecklist: [
+      'Before reading direction ratios from Cartesian form like $\\frac{2x-1}{4}$, divide numerator & denominator by $2$ to get $\\frac{x-1/2}{2}$.',
+      'Always take the absolute value $|\\dots|$ in distance and $\\cos\\theta$ formulas.',
+    ],
+  },
+  examples: [
+    {
+      id: 'ch11-eg11',
+      label: 'Example 11',
+      kind: 'example',
+      marks: 3,
+      topic: 'Shortest Distance (Skew Lines)',
+      difficulty: 'Board Important',
+      question:
+        'Find the shortest distance between $l_1$: $\\vec{r} = \\hat{i} + \\hat{j} + \\lambda(2\\hat{i} - \\hat{j} + \\hat{k})$ and $l_2$: $\\vec{r} = 2\\hat{i} + \\hat{j} - \\hat{k} + \\mu(3\\hat{i} - 5\\hat{j} + 2\\hat{k})$.',
+      formulaUsed: '$d = \\left|\\frac{(\\vec{b_1} \\times \\vec{b_2}) \\cdot (\\vec{a_2} - \\vec{a_1})}{|\\vec{b_1} \\times \\vec{b_2}|}\\right|$.',
+      steps: [
+        { title: 'Compute a₂ - a₁ and b₁ × b₂', content: '$\\vec{a_2} - \\vec{a_1} = \\hat{i} - \\hat{k}$, $\\vec{b_1}\\times\\vec{b_2} = 3\\hat{i} - \\hat{j} - 7\\hat{k}$, $|\\vec{b_1}\\times\\vec{b_2}| = \\sqrt{59}$.' },
+        { title: 'Compute distance', content: '$d = \\frac{|3(1) + (-1)(0) + (-7)(-1)|}{\\sqrt{59}} = \\frac{10}{\\sqrt{59}}$.' },
+      ],
+      finalAnswer: '$\\frac{10}{\\sqrt{59}}$ units',
+    },
+    {
+      id: 'ch11-eg12',
+      label: 'Example 12',
+      kind: 'example',
+      marks: 3,
+      topic: 'Shortest Distance (Parallel Lines)',
+      difficulty: 'Board Important',
+      question:
+        'Find the distance between the parallel lines $\\vec{r} = \\hat{i} + 2\\hat{j} - 4\\hat{k} + \\lambda(2\\hat{i} + 3\\hat{j} + 6\\hat{k})$ and $\\vec{r} = 3\\hat{i} + 3\\hat{j} - 5\\hat{k} + \\mu(2\\hat{i} + 3\\hat{j} + 6\\hat{k})$.',
+      formulaUsed: '$d = \\frac{|\\vec{b} \\times (\\vec{a_2} - \\vec{a_1})|}{|\\vec{b}|}$.',
+      steps: [
+        { title: 'Compute a₂ - a₁ and b × (a₂ - a₁)', content: '$\\vec{a_2}-\\vec{a_1} = 2\\hat{i}+\\hat{j}-\\hat{k}$, $\\vec{b} = 2\\hat{i}+3\\hat{j}+6\\hat{k}$ ($|\\vec{b}| = 7$). $\\vec{b}\\times(\\vec{a_2}-\\vec{a_1}) = -9\\hat{i}+14\\hat{j}-4\\hat{k}$.' },
+        { title: 'Divide by |b|', content: '$d = \\frac{\\sqrt{81 + 196 + 16}}{7} = \\frac{\\sqrt{293}}{7}$.' },
+      ],
+      finalAnswer: '$\\frac{\\sqrt{293}}{7}$ units',
+    },
+  ],
+  exercises: [
+    {
+      exerciseName: 'Exercise 11.1 & 11.2 — Direction Cosines, Lines & Shortest Distance',
+      description: 'Core 1M, 2M, 3M, and 5M board exam problems.',
+      questions: [
+        {
+          id: 'ch11-ex11.1-q1-1m',
+          label: 'Ex 11.1 Q1 (1M)',
+          kind: 'exercise',
+          exerciseName: 'Exercise 11.1',
+          marks: 1,
+          topic: 'Direction Cosines from Angles',
+          difficulty: 'Easy',
+          question: 'If a line makes angles $90^\\circ, 135^\\circ, 45^\\circ$ with the $x, y$ and $z$-axes respectively, find its direction cosines.',
+          formulaUsed: '$l = \\cos\\alpha, \\; m = \\cos\\beta, \\; n = \\cos\\gamma$.',
+          steps: [
+            { title: 'Evaluate cosines', content: '$l = \\cos 90^\\circ = 0$, $m = \\cos 135^\\circ = -\\frac{1}{\\sqrt{2}}$, $n = \\cos 45^\\circ = \\frac{1}{\\sqrt{2}}$.' },
+          ],
+          finalAnswer: '$0, \\; -\\frac{1}{\\sqrt{2}}, \\; \\frac{1}{\\sqrt{2}}$',
+        },
+        {
+          id: 'ch11-ex11.1-q3',
+          label: 'Ex 11.1 Q3',
+          kind: 'exercise',
+          exerciseName: 'Exercise 11.1',
+          marks: 2,
+          topic: 'Direction Cosines from Ratios',
+          difficulty: 'Easy',
+          question: 'If a line has direction ratios $-18, 12, -4$, then what are its direction cosines?',
+          formulaUsed: '$l = \\frac{a}{\\sqrt{a^2+b^2+c^2}}$ etc.',
+          steps: [
+            { title: 'Compute magnitude & divide', content: '$\\sqrt{(-18)^2 + 12^2 + (-4)^2} = \\sqrt{484} = 22$. DCs: $-\\frac{9}{11}, \\frac{6}{11}, -\\frac{2}{11}$.' },
+          ],
+          finalAnswer: '$-\\frac{9}{11}, \\; \\frac{6}{11}, \\; -\\frac{2}{11}$',
+        },
+        {
+          id: 'ch11-ex11.2-q6',
+          label: 'Ex 11.2 Q6',
+          kind: 'exercise',
+          exerciseName: 'Exercise 11.2',
+          marks: 2,
+          topic: 'Cartesian Equation of a Line',
+          difficulty: 'Easy',
+          question: 'Find the Cartesian equation of the line which passes through $(-2, 4, -5)$ and is parallel to $\\frac{x+3}{3} = \\frac{y-4}{5} = \\frac{z+8}{6}$.',
+          formulaUsed: '$\\frac{x - x_1}{a} = \\frac{y - y_1}{b} = \\frac{z - z_1}{c}$.',
+          steps: [
+            { title: 'Plug point and DRs', content: 'Direction ratios are $3, 5, 6$ and point is $(-2, 4, -5)$.' },
+          ],
+          finalAnswer: '$\\frac{x + 2}{3} = \\frac{y - 4}{5} = \\frac{z + 5}{6}$',
+        },
+        {
+          id: 'ch11-ex11.2-q10',
+          label: 'Ex 11.2 Q10(i)',
+          kind: 'exercise',
+          exerciseName: 'Exercise 11.2',
+          marks: 2,
+          topic: 'Angle Between Two Lines',
+          difficulty: 'Board Important',
+          question: 'Find the angle between $\\vec{r} = 3\\hat{i} + 2\\hat{j} - 4\\hat{k} + \\lambda(\\hat{i} + 2\\hat{j} + 2\\hat{k})$ and $\\vec{r} = 5\\hat{i} - 2\\hat{j} + \\mu(3\\hat{i} + 2\\hat{j} + 6\\hat{k})$.',
+          formulaUsed: '$\\cos\\theta = \\left|\\frac{\\vec{b_1}\\cdot\\vec{b_2}}{|\\vec{b_1}||\\vec{b_2}|}\\right|$.',
+          steps: [
+            { title: 'Compute cos θ', content: '$\\vec{b_1}\\cdot\\vec{b_2} = 3 + 4 + 12 = 19$, $|\\vec{b_1}| = 3, |\\vec{b_2}| = 7 \\implies \\cos\\theta = \\frac{19}{21}$.' },
+          ],
+          finalAnswer: '$\\theta = \\cos^{-1}\\left(\\frac{19}{21}\\right)$',
+        },
+        {
+          id: 'ch11-ex11.2-q12',
+          label: 'Ex 11.2 Q12',
+          kind: 'exercise',
+          exerciseName: 'Exercise 11.2',
+          marks: 3,
+          topic: 'Perpendicularity (Find p)',
+          difficulty: 'Board Important',
+          question: 'Find the value of $p$ so that the lines $\\frac{1-x}{3} = \\frac{7y-14}{2p} = \\frac{z-3}{2}$ and $\\frac{7-7x}{3p} = \\frac{y-5}{1} = \\frac{6-z}{5}$ are at right angles.',
+          formulaUsed: 'Convert to standard form first, then $a_1 a_2 + b_1 b_2 + c_1 c_2 = 0$.',
+          steps: [
+            { title: 'Standardize both lines', content: 'Line 1: $\\frac{x-1}{-3} = \\frac{y-2}{2p/7} = \\frac{z-3}{2}$. Line 2: $\\frac{x-1}{-3p/7} = \\frac{y-5}{1} = \\frac{z-6}{-5}$.' },
+            { title: 'Apply perpendicularity', content: '$(-3)(-\\frac{3p}{7}) + (\\frac{2p}{7})(1) + 2(-5) = 0 \\implies \\frac{11p}{7} = 10 \\implies p = \\frac{70}{11}$.' },
+          ],
+          finalAnswer: '$p = \\frac{70}{11}$',
+        },
+        {
+          id: 'ch11-ex11.3-q14',
+          label: 'Ex 11.3 Q14(a)',
+          kind: 'exercise',
+          exerciseName: 'Exercise 11.3 (Planes)',
+          marks: 2,
+          topic: 'Distance from Point to Plane',
+          difficulty: 'Board Important',
+          question: 'Find the distance of the point $(0, 0, 0)$ from the plane $3x - 4y + 12z = 3$.',
+          formulaUsed: '$D = \\frac{|ax_1 + by_1 + cz_1 - d|}{\\sqrt{a^2+b^2+c^2}}$.',
+          steps: [
+            { title: 'Substitute point into plane formula', content: '$D = \\frac{|3(0) - 4(0) + 12(0) - 3|}{\\sqrt{3^2 + (-4)^2 + 12^2}} = \\frac{3}{\\sqrt{9 + 16 + 144}} = \\frac{3}{13}$.' },
+          ],
+          finalAnswer: '$\\frac{3}{13}$ units',
+        },
+        {
+          id: 'ch11-ex11.2-5m',
+          label: 'Ex 11.2 Q14 (5M Skew Lines)',
+          kind: 'exercise',
+          exerciseName: 'Exercise 11.2 (5-Mark)',
+          marks: 5,
+          topic: 'Shortest Distance Between Skew Lines',
+          difficulty: 'Board Important',
+          question: 'Find the shortest distance between the lines $\\vec{r} = (\\hat{i}+2\\hat{j}+\\hat{k}) + \\lambda(\\hat{i}-\\hat{j}+\\hat{k})$ and $\\vec{r} = (2\\hat{i}-\\hat{j}-\\hat{k}) + \\mu(2\\hat{i}+\\hat{j}+2\\hat{k})$.',
+          formulaUsed: '$d = \\left|\\frac{(\\vec{b_1} \\times \\vec{b_2}) \\cdot (\\vec{a_2} - \\vec{a_1})}{|\\vec{b_1} \\times \\vec{b_2}|}\\right|$.',
+          steps: [
+            { title: 'Compute a₂ - a₁ and b₁ × b₂', content: '$\\vec{a_2} - \\vec{a_1} = \\hat{i} - 3\\hat{j} - 2\\hat{k}$. $\\vec{b_1}\\times\\vec{b_2} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 1 & -1 & 1 \\\\ 2 & 1 & 2 \\end{vmatrix} = -3\\hat{i} + 0\\hat{j} + 3\\hat{k}$.' },
+            { title: 'Compute magnitude & dot product', content: '$|\\vec{b_1}\\times\\vec{b_2}| = \\sqrt{9 + 9} = 3\\sqrt{2}$. $(\\vec{b_1}\\times\\vec{b_2})\\cdot(\\vec{a_2}-\\vec{a_1}) = -3(1) + 0 + 3(-2) = -9$.' },
+            { title: 'Find shortest distance', content: '$d = \\frac{|-9|}{3\\sqrt{2}} = \\frac{3}{\\sqrt{2}} = \\frac{3\\sqrt{2}}{2}$ units.' },
+          ],
+          finalAnswer: '$\\frac{3\\sqrt{2}}{2}$ units',
+        },
+        {
+          id: 'ch11-ex11.2-deriv',
+          label: '3D Line Derivation (5M PUC)',
+          kind: 'exercise',
+          exerciseName: 'Exercise 11.2 (Derivation)',
+          marks: 5,
+          topic: 'Equation of Line in Space (Vector & Cartesian)',
+          difficulty: 'Board Important',
+          question: 'Derive the equation of a line in space passing through a given point $\\vec{a}(x_1, y_1, z_1)$ and parallel to a given vector $\\vec{b} = a\\hat{i} + b\\hat{j} + c\\hat{k}$ in both vector and Cartesian forms.',
+          formulaUsed: '$\\vec{AP} = \\lambda\\vec{b} \\implies \\vec{r} - \\vec{a} = \\lambda\\vec{b}$.',
+          steps: [
+            { title: 'Vector Form', content: 'Let $P(\\vec{r})$ be any point on the line through $A(\\vec{a})$ parallel to $\\vec{b}$. Then $\\vec{AP}$ is parallel to $\\vec{b}$, so $\\vec{r} - \\vec{a} = \\lambda\\vec{b} \\implies \\vec{r} = \\vec{a} + \\lambda\\vec{b}$.' },
+            { title: 'Cartesian Form', content: 'Put $\\vec{r} = x\\hat{i}+y\\hat{j}+z\\hat{k}$, $\\vec{a} = x_1\\hat{i}+y_1\\hat{j}+z_1\\hat{k}$, $\\vec{b} = a\\hat{i}+b\\hat{j}+c\\hat{k}$. Comparing components: $x - x_1 = \\lambda a$, $y - y_1 = \\lambda b$, $z - z_1 = \\lambda c$. Eliminating $\\lambda$: $\\frac{x-x_1}{a} = \\frac{y-y_1}{b} = \\frac{z-z_1}{c}$.' },
+          ],
+          finalAnswer: 'Vector: $\\vec{r} = \\vec{a} + \\lambda\\vec{b}$; Cartesian: $\\frac{x-x_1}{a} = \\frac{y-y_1}{b} = \\frac{z-z_1}{c}$.',
+        },
+      ],
+    },
+  ],
+};

@@ -1,0 +1,198 @@
+import { ChapterData } from '../../types/math';
+
+export const ch10: ChapterData = {
+  id: 'ch10',
+  number: 10,
+  part: 'Part II',
+  title: 'Vector Algebra',
+  subtitle: 'Direction cosines, unit vectors, section formula, dot product (projection), and cross product (area of triangle/parallelogram).',
+  pucWeightage: '9–11 Marks',
+  examBlueprint: ['1M Unit Vector/DCs', '2M Projection/Area', '3M Perpendicular/Section/Cross Product'],
+  lastMinutePoints: [
+    'Unit vector in the direction of $\\vec{a}$: $\\hat{a} = \\frac{\\vec{a}}{|\\vec{a}|}$. For vector of magnitude $k$: $k\\hat{a}$.',
+    'Projection of $\\vec{a}$ on $\\vec{b}$ = $\\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{b}|}$ (denominator is the vector ON which you project!).',
+    'Perpendicularity: $\\vec{a} \\perp \\vec{b} \\iff \\vec{a} \\cdot \\vec{b} = 0$. Collinearity: $\\vec{a} \\times \\vec{b} = \\vec{0}$ or $\\vec{b} = \\lambda\\vec{a}$.',
+    'Area of triangle with adjacent sides $\\vec{a}, \\vec{b}$ is $\\frac{1}{2}|\\vec{a} \\times \\vec{b}|$; parallelogram is $|\\vec{a} \\times \\vec{b}|$.',
+    '3M Classic: If $\\vec{a} + \\vec{b} + \\vec{c} = \\vec{0}$, square both sides: $|\\vec{a}+\\vec{b}+\\vec{c}|^2 = 0$ to find $\\vec{a}\\cdot\\vec{b} + \\vec{b}\\cdot\\vec{c} + \\vec{c}\\cdot\\vec{a}$.',
+  ],
+  formulaSheet: [
+    {
+      heading: 'Magnitude, Unit Vector & Direction Cosines',
+      items: [
+        {
+          title: 'Magnitude & Unit Vector',
+          formula: '\\vec{r} = x\\hat{i} + y\\hat{j} + z\\hat{k} \\implies |\\vec{r}| = \\sqrt{x^2+y^2+z^2}, \\qquad \\hat{r} = \\frac{\\vec{r}}{|\\vec{r}|}',
+        },
+        {
+          title: 'Direction Cosines & Section Formula',
+          formula: 'l^2 + m^2 + n^2 = 1, \\qquad \\vec{r}_{\\text{int}} = \\frac{m\\vec{b} + n\\vec{a}}{m + n}, \\qquad \\vec{r}_{\\text{ext}} = \\frac{m\\vec{b} - n\\vec{a}}{m - n}',
+        },
+      ],
+    },
+    {
+      heading: 'Dot Product & Cross Product',
+      items: [
+        {
+          title: 'Scalar (Dot) Product & Projection',
+          formula: '\\vec{a} \\cdot \\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\theta = a_1 b_1 + a_2 b_2 + a_3 b_3, \\qquad \\text{Proj}_{\\vec{b}}(\\vec{a}) = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|}',
+        },
+        {
+          title: 'Orthonormal Basis Rules (i, j, k)',
+          formula: '\\hat{i}\\cdot\\hat{i} = \\hat{j}\\cdot\\hat{j} = \\hat{k}\\cdot\\hat{k} = 1, \\quad \\hat{i}\\cdot\\hat{j} = 0; \\qquad \\hat{i}\\times\\hat{j} = \\hat{k}, \\quad \\hat{j}\\times\\hat{k} = \\hat{i}, \\quad \\hat{k}\\times\\hat{i} = \\hat{j}',
+        },
+        {
+          title: 'Vector (Cross) Product & Areas',
+          formula: '\\vec{a} \\times \\vec{b} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ a_1 & a_2 & a_3 \\\\ b_1 & b_2 & b_3 \\end{vmatrix}, \\quad \\text{Area}_{\\triangle} = \\frac{1}{2}|\\vec{a}\\times\\vec{b}|, \\quad \\text{Area}_{\\parallel\\text{gm}} = |\\vec{a}\\times\\vec{b}|',
+          examTip: 'Unit vector perpendicular to both $\\vec{a}$ and $\\vec{b}$ is $\\pm \\frac{\\vec{a} \\times \\vec{b}}{|\\vec{a} \\times \\vec{b}|}$.',
+        },
+        {
+          title: 'Scalar Triple Product & Coplanarity',
+          formula: '[\\vec{a}\\ \\vec{b}\\ \\vec{c}] = \\vec{a}\\cdot(\\vec{b}\\times\\vec{c}) = \\begin{vmatrix} a_1 & a_2 & a_3 \\\\ b_1 & b_2 & b_3 \\\\ c_1 & c_2 & c_3 \\end{vmatrix}; \\qquad \\text{Coplanar} \\iff [\\vec{a}\\ \\vec{b}\\ \\vec{c}] = 0',
+        },
+      ],
+    },
+  ],
+  flowchart: {
+    title: 'Chapter 10 Revision Flowchart — Vector Algebra',
+    subtitle: 'Decide between Dot Product and Cross Product instantly.',
+    columns: 3,
+    nodes: [
+      { id: 'n1', label: 'Vector Problem', sublabel: 'Angle / Projection / Area / Unit Vector', type: 'start', row: 0, col: 1 },
+      { id: 'n2', label: 'Angle, ⊥, or Projection', sublabel: 'Scalar output needed', type: 'decision', row: 1, col: 0 },
+      { id: 'n3', label: 'Area or ⊥ Vector', sublabel: 'Vector / Area output needed', type: 'decision', row: 1, col: 2 },
+      { id: 'n4', label: 'Use Dot Product (a·b)', sublabel: 'cosθ = a·b / (|a||b|)\nProj = a·b / |b|', type: 'formula', row: 2, col: 0 },
+      { id: 'n5', label: 'Use Cross Product (a×b)', sublabel: 'Area △ = ½|a×b|\nUnit ⊥ = ±(a×b)/|a×b|', type: 'formula', row: 2, col: 2 },
+      { id: 'n6', label: 'Check: |a+b|² = |a|²+|b|²+2a·b', sublabel: 'Key trick for 3M proofs!', type: 'method', row: 2, col: 1 },
+    ],
+    edges: [
+      { from: 'n1', to: 'n2' },
+      { from: 'n1', to: 'n6' },
+      { from: 'n1', to: 'n3' },
+      { from: 'n2', to: 'n4' },
+      { from: 'n3', to: 'n5' },
+    ],
+    quickChecklist: [
+      'In projection of $\\vec{a}$ on $\\vec{b}$, the denominator is $|\\vec{b}|$, NOT $|\\vec{a}|$.',
+      'For area of triangle with vertices $A, B, C$, compute $\\vec{AB}$ and $\\vec{AC}$ first, then $\\frac{1}{2}|\\vec{AB} \\times \\vec{AC}|$.',
+      'Always put $\\pm$ for "a unit vector perpendicular to both $\\vec{a}$ and $\\vec{b}$".',
+    ],
+  },
+  examples: [
+    {
+      id: 'ch10-eg16',
+      label: 'Example 16',
+      kind: 'example',
+      marks: 2,
+      topic: 'Projection of a Vector',
+      difficulty: 'Board Important',
+      question: 'Find the projection of $\\vec{a} = 2\\hat{i} + 3\\hat{j} + 2\\hat{k}$ on $\\vec{b} = \\hat{i} + 2\\hat{j} + \\hat{k}$.',
+      formulaUsed: '$\\text{Projection of } \\vec{a} \\text{ on } \\vec{b} = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|}$.',
+      steps: [
+        { title: 'Compute dot product & |b|', content: '$\\vec{a}\\cdot\\vec{b} = 2 + 6 + 2 = 10$, $|\\vec{b}| = \\sqrt{6}$. Projection $= \\frac{10}{\\sqrt{6}} = \\frac{5\\sqrt{6}}{3}$.' },
+      ],
+      finalAnswer: '$\\frac{5\\sqrt{6}}{3}$',
+    },
+    {
+      id: 'ch10-eg22',
+      label: 'Example 22',
+      kind: 'example',
+      marks: 3,
+      topic: 'Unit Vector Perpendicular to Two Vectors',
+      difficulty: 'Board Important',
+      question: 'Find a unit vector perpendicular to each of the vectors $(\\vec{a}+\\vec{b})$ and $(\\vec{a}-\\vec{b})$, where $\\vec{a} = \\hat{i}+\\hat{j}+\\hat{k}$ and $\\vec{b} = \\hat{i}+2\\hat{j}+3\\hat{k}$.',
+      formulaUsed: '$\\hat{n} = \\pm \\frac{\\vec{c} \\times \\vec{d}}{|\\vec{c} \\times \\vec{d}|}$.',
+      steps: [
+        { title: 'Find a + b and a - b', content: '$\\vec{c} = \\vec{a}+\\vec{b} = 2\\hat{i}+3\\hat{j}+4\\hat{k}$, $\\vec{d} = \\vec{a}-\\vec{b} = -\\hat{j}-2\\hat{k}$.' },
+        { title: 'Compute c × d & normalize', content: '$\\vec{c}\\times\\vec{d} = -2\\hat{i}+4\\hat{j}-2\\hat{k}$, $|\\vec{c}\\times\\vec{d}| = \\sqrt{24} = 2\\sqrt{6}$. Unit vector $= \\pm\\frac{-\\hat{i}+2\\hat{j}-\\hat{k}}{\\sqrt{6}}$.' },
+      ],
+      finalAnswer: '$\\pm\\left(-\\frac{1}{\\sqrt{6}}\\hat{i} + \\frac{2}{\\sqrt{6}}\\hat{j} - \\frac{1}{\\sqrt{6}}\\hat{k}\\right)$',
+    },
+  ],
+  exercises: [
+    {
+      exerciseName: 'Exercise 10.2 to 10.4 — Unit Vectors, Section Formula, Dot & Cross Product',
+      description: 'Core 1M, 2M, and 3M board exam problems.',
+      questions: [
+        {
+          id: 'ch10-ex10.2-q7-1m',
+          label: 'Ex 10.2 Q7 (1M)',
+          kind: 'exercise',
+          exerciseName: 'Exercise 10.2',
+          marks: 1,
+          topic: 'Unit Vector (1M)',
+          difficulty: 'Easy',
+          question: 'Find the unit vector in the direction of the vector $\\vec{a} = \\hat{i} + \\hat{j} + 2\\hat{k}$.',
+          formulaUsed: '$\\hat{a} = \\frac{\\vec{a}}{|\\vec{a}|}$.',
+          steps: [
+            { title: 'Compute |a| and divide', content: '$|\\vec{a}| = \\sqrt{1^2 + 1^2 + 2^2} = \\sqrt{6}$. Thus $\\hat{a} = \\frac{1}{\\sqrt{6}}\\hat{i} + \\frac{1}{\\sqrt{6}}\\hat{j} + \\frac{2}{\\sqrt{6}}\\hat{k}$.' },
+          ],
+          finalAnswer: '$\\frac{1}{\\sqrt{6}}\\hat{i} + \\frac{1}{\\sqrt{6}}\\hat{j} + \\frac{2}{\\sqrt{6}}\\hat{k}$',
+        },
+        {
+          id: 'ch10-ex10.2-q15',
+          label: 'Ex 10.2 Q15',
+          kind: 'exercise',
+          exerciseName: 'Exercise 10.2',
+          marks: 3,
+          topic: 'Section Formula (Internal & External)',
+          difficulty: 'Board Important',
+          question: 'Find the position vector of a point $R$ which divides the line joining $P(\\hat{i}+2\\hat{j}-\\hat{k})$ and $Q(-\\hat{i}+\\hat{j}+\\hat{k})$ in the ratio $2:1$ (i) internally (ii) externally.',
+          formulaUsed: '$\\frac{m\\vec{b} \\pm n\\vec{a}}{m \\pm n}$.',
+          steps: [
+            { title: 'Internally (2:1)', content: '$\\frac{2(-\\hat{i}+\\hat{j}+\\hat{k}) + 1(\\hat{i}+2\\hat{j}-\\hat{k})}{2+1} = \\frac{-\\hat{i}+4\\hat{j}+\\hat{k}}{3}$.' },
+            { title: 'Externally (2:1)', content: '$\\frac{2(-\\hat{i}+\\hat{j}+\\hat{k}) - 1(\\hat{i}+2\\hat{j}-\\hat{k})}{2-1} = -3\\hat{i} + 3\\hat{k}$.' },
+          ],
+          finalAnswer: '(i) $\\frac{1}{3}(-\\hat{i}+4\\hat{j}+\\hat{k})$, (ii) $-3\\hat{i} + 3\\hat{k}$',
+        },
+        {
+          id: 'ch10-ex10.3-q13',
+          label: 'Ex 10.3 Q13',
+          kind: 'exercise',
+          exerciseName: 'Exercise 10.3',
+          marks: 3,
+          topic: 'Unit Vectors Identity',
+          difficulty: 'Board Important',
+          question: 'If $\\vec{a}, \\vec{b}, \\vec{c}$ are unit vectors such that $\\vec{a} + \\vec{b} + \\vec{c} = \\vec{0}$, find $\\vec{a}\\cdot\\vec{b} + \\vec{b}\\cdot\\vec{c} + \\vec{c}\\cdot\\vec{a}$.',
+          formulaUsed: '$|\\vec{a} + \\vec{b} + \\vec{c}|^2 = |\\vec{a}|^2 + |\\vec{b}|^2 + |\\vec{c}|^2 + 2(\\vec{a}\\cdot\\vec{b} + \\vec{b}\\cdot\\vec{c} + \\vec{c}\\cdot\\vec{a})$.',
+          steps: [
+            { title: 'Take dot product of (a + b + c) with itself', content: 'Since $\\vec{a} + \\vec{b} + \\vec{c} = \\vec{0}$, its magnitude squared is also $0$: $$|\\vec{a} + \\vec{b} + \\vec{c}|^2 = 0$$ Expand: $$|\\vec{a}|^2 + |\\vec{b}|^2 + |\\vec{c}|^2 + 2(\\vec{a}\\cdot\\vec{b} + \\vec{b}\\cdot\\vec{c} + \\vec{c}\\cdot\\vec{a}) = 0$$' },
+            { title: 'Substitute |a| = |b| = |c| = 1 (unit vectors)', content: '$$1^2 + 1^2 + 1^2 + 2(\\vec{a}\\cdot\\vec{b} + \\vec{b}\\cdot\\vec{c} + \\vec{c}\\cdot\\vec{a}) = 0$$ $$3 + 2(\\vec{a}\\cdot\\vec{b} + \\vec{b}\\cdot\\vec{c} + \\vec{c}\\cdot\\vec{a}) = 0 \\implies \\vec{a}\\cdot\\vec{b} + \\vec{b}\\cdot\\vec{c} + \\vec{c}\\cdot\\vec{a} = -\\frac{3}{2}$$' },
+          ],
+          finalAnswer: '$-\\frac{3}{2}$',
+        },
+        {
+          id: 'ch10-ex10.4-q9',
+          label: 'Ex 10.4 Q9 & Q10',
+          kind: 'exercise',
+          exerciseName: 'Exercise 10.4',
+          marks: 3,
+          topic: 'Area of Triangle',
+          difficulty: 'Board Important',
+          question: 'Find the area of the triangle with vertices $A(1, 1, 2)$, $B(2, 3, 5)$ and $C(1, 5, 5)$.',
+          formulaUsed: '$\\text{Area} = \\frac{1}{2}|\\vec{AB} \\times \\vec{AC}|$.',
+          steps: [
+            { title: 'Compute AB × AC', content: '$\\vec{AB} = \\hat{i}+2\\hat{j}+3\\hat{k}$, $\\vec{AC} = 4\\hat{j}+3\\hat{k}$. $\\vec{AB}\\times\\vec{AC} = -6\\hat{i}-3\\hat{j}+4\\hat{k}$.' },
+            { title: 'Find Area', content: '$\\text{Area} = \\frac{1}{2}\\sqrt{36+9+16} = \\frac{\\sqrt{61}}{2}$ sq. units.' },
+          ],
+          finalAnswer: '$\\frac{\\sqrt{61}}{2}$ sq. units',
+        },
+        {
+          id: 'ch10-ex10.5-stp',
+          label: 'Misc / STP Q1',
+          kind: 'exercise',
+          exerciseName: 'Scalar Triple Product',
+          marks: 2,
+          topic: 'Coplanarity of Vectors',
+          difficulty: 'Board Important',
+          question: 'Find $\\lambda$ if the vectors $\\hat{i}-\\hat{j}+\\hat{k}$, $3\\hat{i}+\\hat{j}+2\\hat{k}$ and $\\hat{i}+\\lambda\\hat{j}-3\\hat{k}$ are coplanar.',
+          formulaUsed: 'Three vectors are coplanar $\\iff [\\vec{a}\\ \\vec{b}\\ \\vec{c}] = 0$.',
+          steps: [
+            { title: 'Equate determinant to 0', content: '$\\begin{vmatrix} 1 & -1 & 1 \\\\ 3 & 1 & 2 \\\\ 1 & \\lambda & -3 \\end{vmatrix} = 0 \\implies 1(-3-2\\lambda) + 1(-9-2) + 1(3\\lambda-1) = 0$.' },
+            { title: 'Solve for λ', content: '$-3 - 2\\lambda - 11 + 3\\lambda - 1 = 0 \\implies \\lambda - 15 = 0 \\implies \\lambda = 15$.' },
+          ],
+          finalAnswer: '$\\lambda = 15$',
+        },
+      ],
+    },
+  ],
+};
