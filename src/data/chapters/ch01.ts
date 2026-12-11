@@ -5,14 +5,14 @@ export const ch01: ChapterData = {
   number: 1,
   part: 'Part I',
   title: 'Relations and Functions',
-  subtitle: 'Types of relations, equivalence classes, one-one & onto functions, composition & invertibility.',
+  subtitle: 'Types of relations, equivalence relations & classes, and one-one, onto & bijective functions.',
   pucWeightage: '8–11 Marks',
   examBlueprint: ['1M MCQ/Fill', '2M Short', '3M Equivalence Relation', '5M Bijective Proof'],
   lastMinutePoints: [
     'Equivalence relation = Reflexive + Symmetric + Transitive. Always check all three separately in 3M questions.',
     'For a finite set $A$ with $n$ elements: total relations $= 2^{n^2}$, reflexive relations $= 2^{n(n-1)}$, symmetric relations $= 2^{n(n+1)/2}$.',
     'One-one (Injective): assume $f(x_1) = f(x_2) \\implies x_1 = x_2$. Onto (Surjective): express $x$ in terms of $y$ and verify $x \\in \\text{Domain}$.',
-    'A function $f: A \\to B$ is invertible iff it is bijective (both one-one and onto). In 5M questions, prove one-one, prove onto, then state $f^{-1}(y) = x$.',
+    'A function is bijective iff it is both one-one and onto. In 3M/5M questions, prove one-one first, then onto, and state the conclusion clearly.',
     'For finite sets with $n(A)=n, n(B)=m$: number of functions $= m^n$; one-one functions $= ^mP_n$ (if $m \\ge n$); bijections $= n!$ (if $m = n$).',
   ],
   formulaSheet: [
@@ -50,34 +50,15 @@ export const ch01: ChapterData = {
           examTip: 'Always check whether $x$ found in terms of $y$ actually lies in the given domain $A$ (especially when $A = \\mathbb{N}$ or $\\mathbb{Z}$).',
         },
         {
-          title: 'Bijective & Invertible Function',
-          formula: 'f \\text{ is invertible} \\iff f \\text{ is bijective (one-one and onto)}',
-          explanation: 'If $f: A \\to B$ is bijective, then $f^{-1}: B \\to A$ exists and $(f^{-1} \\circ f)(x) = x$, $(f \\circ f^{-1})(y) = y$.',
+          title: 'Bijective Function',
+          formula: 'f \\text{ is bijective} \\iff f \\text{ is one-one and onto}',
+          explanation: 'For finite sets with $n(A) = n(B)$, one-one $\\iff$ onto. On infinite sets such as $\\mathbb{N}$ this fails: $f(x) = 2x$ on $\\mathbb{N}$ is one-one but not onto.',
         },
       ],
     },
     {
-      heading: 'Composition of Functions',
+      heading: 'Counting Formulas',
       items: [
-        {
-          title: 'Composite Function (g ∘ f)',
-          formula: '(g \\circ f)(x) = g(f(x)) \\quad \\text{for } f: A \\to B, \\; g: B \\to C',
-          explanation: 'Composition is associative: $h \\circ (g \\circ f) = (h \\circ g) \\circ f$, but generally NOT commutative ($g \\circ f \\ne f \\circ g$).',
-        },
-        {
-          title: 'Inverse of Composition',
-          formula: '(g \\circ f)^{-1} = f^{-1} \\circ g^{-1}',
-          examTip: 'Reversal rule: just like matrices $(AB)^{-1} = B^{-1}A^{-1}$.',
-        },
-      ],
-    },
-    {
-      heading: 'Binary Operations & Counting Formulas',
-      items: [
-        {
-          title: 'Binary Operation Properties (* on A)',
-          formula: '\\begin{aligned} \\text{Commutative: } & a * b = b * a \\\\ \\text{Associative: } & (a * b) * c = a * (b * c) \\\\ \\text{Identity } e: & \\; a * e = e * a = a \\\\ \\text{Inverse } b \\text{ of } a: & \\; a * b = b * a = e \\end{aligned}',
-        },
         {
           title: 'Counting Relations & Functions (1M MCQs)',
           formula: '\\text{If } n(A) = n, \\; n(B) = m: \\quad \\text{Total Relations} = 2^{n^2}, \\quad \\text{Reflexive} = 2^{n(n-1)}, \\quad \\text{Functions } A\\to B = m^n',
@@ -92,12 +73,12 @@ export const ch01: ChapterData = {
     nodes: [
       { id: 'n1', label: 'Identify Problem Type', sublabel: 'Relation on Set A OR Function f: A → B', type: 'start', row: 0, col: 1 },
       { id: 'n2', label: 'Relation R on Set A', sublabel: 'Check Equivalence (3M)', type: 'decision', row: 1, col: 0 },
-      { id: 'n3', label: 'Function f: A → B', sublabel: 'Check Injective / Surjective / Invertible', type: 'decision', row: 1, col: 2 },
+      { id: 'n3', label: 'Function f: A → B', sublabel: 'Check Injective / Surjective / Bijective', type: 'decision', row: 1, col: 2 },
       { id: 'n4', label: '1. Reflexive: (a,a) ∈ R\n2. Symmetric: (a,b)⇒(b,a)\n3. Transitive: (a,b),(b,c)⇒(a,c)', sublabel: 'Show all 3 for general elements', type: 'method', row: 2, col: 0 },
       { id: 'n5', label: 'One-One: f(x₁) = f(x₂) ⇒ x₁ = x₂', sublabel: 'Or give counterexample if false', type: 'method', row: 2, col: 1 },
       { id: 'n6', label: 'Onto: Set y = f(x), solve for x', sublabel: 'Verify x ∈ Domain A for every y ∈ B', type: 'method', row: 2, col: 2 },
       { id: 'n7', label: 'Watch Domain & Codomain!', sublabel: 'f(x)=x² is 1-1 on ℕ, NOT on ℝ or ℤ', type: 'warning', row: 3, col: 1 },
-      { id: 'n8', label: 'Invertible (5M Proof)', sublabel: 'Prove 1-1 + Onto ⇒ f⁻¹(y) = x', type: 'formula', row: 3, col: 2 },
+      { id: 'n8', label: 'Bijective (3M/5M Proof)', sublabel: 'Prove one-one AND onto', type: 'formula', row: 3, col: 2 },
     ],
     edges: [
       { from: 'n1', to: 'n2', label: 'Relation' },
@@ -111,7 +92,7 @@ export const ch01: ChapterData = {
     quickChecklist: [
       'Did I check the exact domain ($\\mathbb{N}, \\mathbb{Z}, \\mathbb{R}$) before concluding one-one or onto?',
       'In transitivity, did I handle the case where no $(b,c)$ exists (vacuously transitive)?',
-      'For 5M invertible function proof, did I clearly write the inverse function $f^{-1}$ with its domain and codomain?',
+      'For a bijective proof, did I prove BOTH one-one and onto, and state the conclusion?',
     ],
   },
   examples: [
@@ -148,39 +129,6 @@ export const ch01: ChapterData = {
         { title: 'Transitive', content: 'If $(a, b) \\in R$ and $(b, c) \\in R$, then $a - b = 2k$ and $b - c = 2m$. Adding: $a - c = 2(k + m)$, divisible by $2$. So $(a, c) \\in R$.' },
       ],
       finalAnswer: '$R$ is an equivalence relation on $\\mathbb{Z}$.',
-    },
-    {
-      id: 'ch01-eg3',
-      label: 'Example 16',
-      kind: 'example',
-      marks: 2,
-      topic: 'Composition of Functions',
-      difficulty: 'Easy',
-      question: 'Find $g \\circ f$ and $f \\circ g$, if $f: \\mathbb{R} \\to \\mathbb{R}$ and $g: \\mathbb{R} \\to \\mathbb{R}$ are given by $f(x) = \\cos x$ and $g(x) = 3x^2$. Show that $g \\circ f \\ne f \\circ g$.',
-      formulaUsed: '$(g \\circ f)(x) = g(f(x))$ and $(f \\circ g)(x) = f(g(x))$.',
-      steps: [
-        { title: 'Compute g ∘ f', content: '$(g \\circ f)(x) = g(f(x)) = g(\\cos x) = 3(\\cos x)^2 = 3\\cos^2 x$.' },
-        { title: 'Compute f ∘ g', content: '$(f \\circ g)(x) = f(g(x)) = f(3x^2) = \\cos(3x^2)$.' },
-        { title: 'Compare at x = 0', content: '$(g \\circ f)(0) = 3\\cos^2 0 = 3$, whereas $(f \\circ g)(0) = \\cos 0 = 1$. Thus $g \\circ f \\ne f \\circ g$.' },
-      ],
-      finalAnswer: '$(g \\circ f)(x) = 3\\cos^2 x$, $(f \\circ g)(x) = \\cos(3x^2)$, and $g \\circ f \\ne f \\circ g$.',
-    },
-    {
-      id: 'ch01-eg4',
-      label: 'Example 24',
-      kind: 'example',
-      marks: 5,
-      topic: 'Invertible Function',
-      difficulty: 'Board Important',
-      question:
-        'Consider $f: \\mathbb{R}_+ \\to [4, \\infty)$ given by $f(x) = x^2 + 4$. Show that $f$ is invertible with the inverse $f^{-1}$ given by $f^{-1}(y) = \\sqrt{y - 4}$.',
-      formulaUsed: 'A function is invertible iff it is one-one and onto.',
-      steps: [
-        { title: 'Prove One-One (Injective)', content: 'Let $x_1, x_2 \\in \\mathbb{R}_+$ such that $f(x_1) = f(x_2)$. Then $x_1^2 + 4 = x_2^2 + 4 \\implies x_1^2 = x_2^2$. Since $x_1, x_2 \\ge 0$, $x_1 = x_2$. Thus $f$ is one-one.' },
-        { title: 'Prove Onto (Surjective)', content: 'Let $y \\in [4, \\infty)$. Set $y = x^2 + 4 \\implies x = \\sqrt{y - 4}$. Since $y \\ge 4$, $x \\in \\mathbb{R}_+$ and $f(\\sqrt{y-4}) = y$. Thus $f$ is onto.' },
-        { title: 'Write the Inverse', content: 'Since $f$ is bijective, $f$ is invertible and $f^{-1}: [4, \\infty) \\to \\mathbb{R}_+$ is $f^{-1}(y) = \\sqrt{y - 4}$.' },
-      ],
-      finalAnswer: '$f$ is invertible and $f^{-1}(y) = \\sqrt{y - 4}$.',
     },
   ],
   exercises: [

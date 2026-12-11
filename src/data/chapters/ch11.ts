@@ -28,8 +28,8 @@ export const ch11: ChapterData = {
           examTip: 'Always convert Cartesian lines to standard form $\\frac{x-x_1}{a}$ (coefficient of $x, y, z$ MUST be $+1$) before reading direction ratios!',
         },
         {
-          title: 'Coplanarity of Two Lines',
-          formula: '(\\vec{a_2}-\\vec{a_1})\\cdot(\\vec{b_1}\\times\\vec{b_2}) = 0 \\iff \\begin{vmatrix} x_2-x_1 & y_2-y_1 & z_2-z_1 \\\\ a_1 & b_1 & c_1 \\\\ a_2 & b_2 & c_2 \\end{vmatrix} = 0',
+          title: 'Perpendicular & Parallel Lines',
+          formula: '\\text{Perpendicular: } a_1a_2 + b_1b_2 + c_1c_2 = 0; \\qquad \\text{Parallel: } \\frac{a_1}{a_2} = \\frac{b_1}{b_2} = \\frac{c_1}{c_2}',
         },
       ],
     },
@@ -43,19 +43,6 @@ export const ch11: ChapterData = {
         {
           title: 'Shortest Distance: Skew Lines vs Parallel Lines',
           formula: 'd_{\\text{skew}} = \\left|\\frac{(\\vec{b_1}\\times\\vec{b_2})\\cdot(\\vec{a_2}-\\vec{a_1})}{|\\vec{b_1}\\times\\vec{b_2}|}\\right|, \\qquad d_{\\text{parallel}} = \\left|\\frac{\\vec{b}\\times(\\vec{a_2}-\\vec{a_1})}{|\\vec{b}|}\\right|',
-        },
-      ],
-    },
-    {
-      heading: 'Planes in 3D Space (Normal, Intercept & Distance)',
-      items: [
-        {
-          title: 'Plane Equations (Normal, Point-Normal & Intercept)',
-          formula: '\\vec{r}\\cdot\\hat{n} = d, \\quad (\\vec{r}-\\vec{a})\\cdot\\vec{n} = 0, \\quad \\frac{x}{a} + \\frac{y}{b} + \\frac{z}{c} = 1',
-        },
-        {
-          title: 'Distance from Point (x₁, y₁, z₁) to Plane & Angle',
-          formula: 'D = \\frac{|ax_1 + by_1 + cz_1 + d|}{\\sqrt{a^2+b^2+c^2}}, \\qquad \\sin\\phi = \\left|\\frac{\\vec{b}\\cdot\\vec{n}}{|\\vec{b}||\\vec{n}|}\\right| \\; (\\text{Line-Plane})',
         },
       ],
     },

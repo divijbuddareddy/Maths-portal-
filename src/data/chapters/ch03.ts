@@ -48,7 +48,7 @@ export const ch03: ChapterData = {
       ],
     },
     {
-      heading: 'Invertible Matrices & Elementary Operations',
+      heading: 'Types of Matrices & Invertible Matrices',
       items: [
         {
           title: 'Definition & Uniqueness',
@@ -56,9 +56,9 @@ export const ch03: ChapterData = {
           explanation: 'Inverse of a square matrix, if it exists, is unique.',
         },
         {
-          title: 'Types of Matrices & Elementary Row Operations',
-          formula: '\\text{Row Op: } A = IA \\to I = BA \\implies B = A^{-1}; \\qquad \\text{Scalar Matrix: } a_{ij} = k\\delta_{ij}, \\; \\text{Diagonal: } a_{ij}=0 \\; (i\\ne j)',
-          examTip: 'In row operations, use $A = IA$ and transform left $A$ to $I$; the same operations on $I$ yield $A^{-1}$.',
+          title: 'Types of Matrices',
+          formula: '\\text{Diagonal: } a_{ij} = 0 \\; (i \\ne j), \\qquad \\text{Scalar: } a_{ij} = k\\delta_{ij}, \\qquad \\text{Identity: } a_{ij} = \\delta_{ij}',
+          examTip: 'A matrix that is both symmetric and skew-symmetric must be the zero matrix.',
         },
       ],
     },

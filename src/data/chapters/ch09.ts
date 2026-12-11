@@ -35,8 +35,8 @@ export const ch09: ChapterData = {
           formula: '\\frac{dy}{dx} + Py = Q \\implies \\text{IF} = e^{\\int P\\,dx}, \\qquad y(\\text{IF}) = \\int Q(\\text{IF})\\,dx + C',
         },
         {
-          title: 'Linear DE in x & Formation of DE',
-          formula: '\\frac{dx}{dy} + P_1 x = Q_1 \\implies \\text{IF} = e^{\\int P_1\\,dy}, \\; x(\\text{IF}) = \\int Q_1(\\text{IF})\\,dy + C; \\qquad \\text{Order} = \\text{No. of arbitrary constants}',
+          title: 'Linear DE in x',
+          formula: '\\frac{dx}{dy} + P_1 x = Q_1 \\implies \\text{IF} = e^{\\int P_1\\,dy}, \\; x(\\text{IF}) = \\int Q_1(\\text{IF})\\,dy + C',
         },
       ],
     },

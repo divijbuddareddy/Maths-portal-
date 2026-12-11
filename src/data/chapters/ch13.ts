@@ -43,15 +43,16 @@ export const ch13: ChapterData = {
       ],
     },
     {
-      heading: 'Random Variables & Binomial Distribution',
+      heading: 'Random Variables & Probability Distributions',
       items: [
+        {
+          title: 'Probability Distribution of X',
+          formula: 'p_i \\ge 0, \\qquad \\sum p_i = 1',
+          examTip: 'A table is NOT a probability distribution if any $p_i < 0$ or the total is not exactly 1.',
+        },
         {
           title: 'Mean & Variance of a Random Variable X',
           formula: '\\mu = E(X) = \\sum x_i p_i, \\qquad \\text{Var}(X) = E(X^2) - [E(X)]^2 = \\sum x_i^2 p_i - \\mu^2',
-        },
-        {
-          title: 'Bernoulli Trials & Binomial Distribution',
-          formula: 'P(X = r) = ^nC_r \\, q^{n-r} p^r \\; (q = 1 - p), \\qquad \\text{Mean} = np, \\quad \\text{Variance} = npq',
         },
       ],
     },

@@ -50,25 +50,12 @@ export const ch05: ChapterData = {
       items: [
         {
           title: 'Chain Rule & Product/Quotient Rule',
-          formula: '(uv)\' = u\'v + uv\', \\qquad \\left(\\frac{u}{v}\\right)\' = \\frac{u\'v - uv\'}{v^2}, \\qquad \\frac{dy}{dx} = \\frac{dy/du} \\cdot \\frac{du}{dx}',
+          formula: '(uv)\' = u\'v + uv\', \\qquad \\left(\\frac{u}{v}\\right)\' = \\frac{u\'v - uv\'}{v^2}, \\qquad \\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx}',
         },
         {
           title: 'Logarithmic & Parametric Forms',
           formula: 'y = [f(x)]^{g(x)} \\implies \\log y = g(x) \\log f(x); \\qquad \\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}, \\quad \\frac{d^2y}{dx^2} = \\frac{d}{dt}\\left(\\frac{dy}{dx}\\right) \\cdot \\frac{1}{dx/dt}',
           examTip: 'Never write $\\log(u + v) = \\log u + \\log v$! For $y = x^x + (\\sin x)^x$, set $y = u + v$ and find $du/dx + dv/dx$.',
-        },
-      ],
-    },
-    {
-      heading: 'Mean Value Theorems (Rolle’s & LMVT)',
-      items: [
-        {
-          title: 'Rolle’s Theorem',
-          formula: 'f \\text{ cont. on } [a,b], \\text{ diff. on } (a,b), \\; f(a)=f(b) \\implies \\exists c \\in (a,b) : f\'(c) = 0',
-        },
-        {
-          title: 'Lagrange’s Mean Value Theorem (LMVT)',
-          formula: 'f \\text{ cont. on } [a,b], \\text{ diff. on } (a,b) \\implies \\exists c \\in (a,b) : f\'(c) = \\frac{f(b) - f(a)}{b - a}',
         },
       ],
     },

@@ -47,19 +47,6 @@ export const ch06: ChapterData = {
         },
       ],
     },
-    {
-      heading: 'Tangents, Normals & Approximations',
-      items: [
-        {
-          title: 'Equations of Tangent & Normal at (x₀, y₀)',
-          formula: 'm_T = \\left.\\frac{dy}{dx}\\right|_{(x_0, y_0)}, \\quad y - y_0 = m_T(x - x_0); \\qquad m_N = -\\frac{1}{m_T}, \\quad y - y_0 = m_N(x - x_0)',
-        },
-        {
-          title: 'Linear Approximation Formula',
-          formula: 'f(x + \\Delta x) \\approx f(x) + f\'(x)\\Delta x, \\qquad \\Delta y \\approx \\frac{dy}{dx}\\Delta x',
-        },
-      ],
-    },
   ],
   flowchart: {
     title: 'Chapter 6 Revision Flowchart — Application of Derivatives',

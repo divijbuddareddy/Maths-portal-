@@ -55,8 +55,8 @@ export const ch07: ChapterData = {
           formula: 'P_7: \\int_{-a}^a f(x)\\,dx = \\begin{cases} 2\\int_0^a f(x)\\,dx & \\text{if } f(-x)=f(x) \\\\ 0 & \\text{if } f(-x)=-f(x) \\end{cases}',
         },
         {
-          title: 'Remaining √(x² ± a²) & Limit of a Sum',
-          formula: '\\begin{aligned} \\int \\sqrt{x^2 \\pm a^2}\\,dx &= \\frac{x}{2}\\sqrt{x^2 \\pm a^2} \\pm \\frac{a^2}{2}\\log\\left|x + \\sqrt{x^2 \\pm a^2}\\right| + C \\\\ \\int_a^b f(x)\\,dx &= \\lim_{h \\to 0} h \\sum_{r=0}^{n-1} f(a + rh), \\quad h = \\frac{b - a}{n} \\end{aligned}',
+          title: 'Remaining √(x² ± a²) & Fundamental Theorem',
+          formula: '\\begin{aligned} \\int \\sqrt{x^2 \\pm a^2}\\,dx &= \\frac{x}{2}\\sqrt{x^2 \\pm a^2} \\pm \\frac{a^2}{2}\\log\\left|x + \\sqrt{x^2 \\pm a^2}\\right| + C \\\\ \\int_a^b f(x)\\,dx &= F(b) - F(a), \\quad \\text{where } F\'(x) = f(x) \\end{aligned}',
         },
       ],
     },

@@ -46,8 +46,8 @@ export const ch10: ChapterData = {
           examTip: 'Unit vector perpendicular to both $\\vec{a}$ and $\\vec{b}$ is $\\pm \\frac{\\vec{a} \\times \\vec{b}}{|\\vec{a} \\times \\vec{b}|}$.',
         },
         {
-          title: 'Scalar Triple Product & Coplanarity',
-          formula: '[\\vec{a}\\ \\vec{b}\\ \\vec{c}] = \\vec{a}\\cdot(\\vec{b}\\times\\vec{c}) = \\begin{vmatrix} a_1 & a_2 & a_3 \\\\ b_1 & b_2 & b_3 \\\\ c_1 & c_2 & c_3 \\end{vmatrix}; \\qquad \\text{Coplanar} \\iff [\\vec{a}\\ \\vec{b}\\ \\vec{c}] = 0',
+          title: 'Section Formula & Projection',
+          formula: '\\vec{r} = \\frac{m\\vec{b} + n\\vec{a}}{m + n} \\text{ (internal)}, \\quad \\vec{r} = \\frac{m\\vec{b} - n\\vec{a}}{m - n} \\text{ (external)}; \\qquad \\text{Projection of } \\vec{a} \\text{ on } \\vec{b} = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|}',
         },
       ],
     },

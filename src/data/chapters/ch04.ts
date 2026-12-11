@@ -7,7 +7,7 @@ export const ch04: ChapterData = {
   title: 'Determinants',
   subtitle: 'Determinants of order 2 & 3, area of triangle, minors & cofactors, adjoint, inverse, and Matrix Method for linear systems.',
   pucWeightage: '10–13 Marks',
-  examBlueprint: ['1M |kA| / Singular', '2M Area of Triangle', '4M/5M Matrix Method AX=B', '4M Determinant Proof'],
+  examBlueprint: ['1M |kA| / Singular', '2M Area of Triangle', '4M/5M Matrix Method AX=B', '3M Consistency of System'],
   lastMinutePoints: [
     'CRITICAL 1M Formula: $|kA| = k^n |A|$ where $n$ is the order of square matrix $A$ (e.g., for $3\\times 3$, $|2A| = 8|A|$).',
     'Area of triangle $= \\frac{1}{2} |\\det|$, always take absolute value; if area is given as $k$, use $\\pm k$ when solving for an unknown coordinate!',
@@ -29,11 +29,6 @@ export const ch04: ChapterData = {
           title: 'Area of Triangle & Collinearity',
           formula: '\\Delta = \\frac{1}{2} \\left| \\begin{vmatrix} x_1 & y_1 & 1 \\\\ x_2 & y_2 & 1 \\\\ x_3 & y_3 & 1 \\end{vmatrix} \\right|',
           explanation: 'Three points are collinear if and only if $\\Delta = 0$.',
-        },
-        {
-          title: 'Properties of Determinants',
-          formula: '|A^T| = |A|, \\quad R_i \\leftrightarrow R_j \\implies -|A|, \\quad R_i \\to R_i + kR_j \\implies \\text{unchanged}, \\quad R_i = k R_j \\implies |A| = 0',
-          examTip: 'Use $R_i \\to R_i - R_j$ to create zeros in a row/column before expanding.',
         },
       ],
     },
