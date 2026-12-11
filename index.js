@@ -332,8 +332,10 @@ const sendLoginPage = (res, status = 200) => {
       res.end('Login page missing');
       return;
     }
+    // Greet her by name: "Welcome Nisarga".
+    const name = creds.username.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
     res.writeHead(status, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-    res.end(content);
+    res.end(content.toString('utf8').replace('{{USERNAME}}', name));
   });
 };
 
